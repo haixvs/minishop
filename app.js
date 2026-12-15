@@ -31,14 +31,18 @@ app.get('/products', (req, res) => {
   res.json(result);
 });
 
-// GET /products/:id → chi tiết sản phẩm
+// Bài 3. GET /products/:id → chi tiết sản phẩm, kiểm tra ID, kèm danh mục
 app.get('/products/:id', (req, res) => {
   const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: 'ID sản phẩm không hợp lệ' });
+  }
   const product = products.find((p) => p.id === id);
   if (!product) {
     return res.status(404).json({ message: 'Không tìm thấy sản phẩm' });
   }
-  res.json(product);
+  const category = categories.find((c) => c.id === product.categoryId);
+  res.json({ ...product, category });
 });
 
 // GET /categories → danh sách danh mục
