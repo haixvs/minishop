@@ -46,6 +46,20 @@ app.get('/categories', (req, res) => {
   res.json(categories);
 });
 
+// Bài 2. GET /categories/:id → chi tiết danh mục kèm sản phẩm
+app.get('/categories/:id', (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ message: 'ID danh mục không hợp lệ' });
+  }
+  const category = categories.find((c) => c.id === id);
+  if (!category) {
+    return res.status(404).json({ message: 'Không tìm thấy danh mục' });
+  }
+  const items = products.filter((p) => p.categoryId === id);
+  res.json({ ...category, products: items });
+});
+
 app.listen(PORT, () => {
   console.log(`MiniShop chạy tại http://localhost:${PORT}`);
 });
