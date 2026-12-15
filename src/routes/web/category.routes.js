@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { products } from '../../data/products.js';
 import { categories } from '../../data/categories.js';
 import createHttpError from '../../utils/createHttpError.js';
+import validateId from '../../middlewares/validateId.js';
 
 const router = Router();
 
@@ -11,11 +12,8 @@ router.get('/', (req, res) => {
 });
 
 // GET /categories/:id
-router.get('/:id', (req, res, next) => {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
-    return next(createHttpError(400, 'ID danh mục không hợp lệ'));
-  }
+router.get('/:id', validateId, (req, res, next) => {
+  const id = req.id;
   const category = categories.find((c) => c.id === id);
   if (!category) {
     return next(createHttpError(404, 'Không tìm thấy danh mục'));
