@@ -14,6 +14,7 @@
       <th>Danh mục</th>
       <th class="text-end">Giá</th>
       <th class="text-end">Tồn kho</th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -24,6 +25,9 @@
         <td><%= categories.find((c) => c.id === product.categoryId)?.name %></td>
         <td class="text-end"><%= formatPrice(product.price) %></td>
         <td class="text-end"><%= product.stock %></td>
+        <td class="text-end">
+          <a href="/admin/products/<%= product.id %>/edit" class="btn btn-sm btn-outline-secondary">Sửa</a>
+        </td>
       </tr>
     <% }) %>
   </tbody>

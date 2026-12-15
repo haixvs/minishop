@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { products } from '../../data/products.js';
 import slugify from '../../utils/slugify.js';
+import createHttpError from '../../utils/createHttpError.js';
+import validateId from '../../middlewares/validateId.js';
 
 const router = Router();
 
@@ -49,6 +51,16 @@ router.post('/products', (req, res) => {
   });
 
   res.redirect('/admin/products');
+});
+
+// GET /admin/products/:id/edit → form sửa, điền sẵn dữ liệu
+// (Việc lưu thay đổi sẽ làm ở buổi 4)
+router.get('/products/:id/edit', validateId, (req, res, next) => {
+  const product = products.find((p) => p.id === req.id);
+  if (!product) {
+    return next(createHttpError(404, 'Không tìm thấy sản phẩm'));
+  }
+  res.render('admin/products/edit', { title: 'Sửa sản phẩm', product });
 });
 
 export default router;
