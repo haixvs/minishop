@@ -1,1 +1,8 @@
-body { font-family: Arial, sans-serif; margin: 24px; }
+/* CSS riêng của MiniShop, ghi đè hoặc bổ sung cho Bootstrap */
+.card-title {
+  min-height: 3rem;
+}
+
+.navbar-brand {
+  letter-spacing: 1px;
+}
