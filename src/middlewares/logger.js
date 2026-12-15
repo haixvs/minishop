@@ -1,7 +1,13 @@
-// Ghi log mỗi request: thời điểm, method và URL
+// Ghi log mỗi request: method, URL, status code và thời gian xử lý
 const logger = (req, res, next) => {
-  const time = new Date().toLocaleTimeString('vi-VN');
-  console.log(`[${time}] ${req.method} ${req.originalUrl}`);
+  const start = Date.now();
+
+  // Sự kiện 'finish' xảy ra khi response đã được gửi xong
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} - ${duration}ms`);
+  });
+
   next();
 };
 
