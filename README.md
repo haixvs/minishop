@@ -11,17 +11,20 @@ npm run dev
 
 Mở http://localhost:3000
 
-## Cấu trúc thư mục (buổi 3)
+## Cấu trúc thư mục (buổi 4, Mốc 1)
 
 ```text
 minishop/
 ├── public/css/style.css       (CSS riêng, Bootstrap phục vụ tại /vendor/bootstrap)
 ├── src/
 │   ├── config/paths.js        (các đường dẫn thư mục)
-│   ├── data/                  (dữ liệu tạm: products, categories, shop-info)
+│   ├── controllers/web/       (home, product, category, admin, admin-product, admin-category)
+│   ├── data/                  (dữ liệu tạm trong bộ nhớ, chỉ Model được dùng)
 │   ├── middlewares/           (logger, notFound, errorHandler, validateId, setLocals)
+│   ├── models/                (product.model, category.model)
 │   ├── routes/web/            (home, product, category, admin)
 │   ├── utils/                 (createHttpError, slugify)
+│   ├── validators/            (product.validator, category.validator)
 │   ├── views/                 (EJS: partials, storefront, admin, errors)
 │   └── app.js                 (cấu hình ứng dụng Express)
 ├── demos/                     (các ví dụ nhỏ trong bài)
@@ -43,4 +46,14 @@ minishop/
 | GET | `/admin/products` | Bảng quản lý sản phẩm |
 | GET | `/admin/products/create` | Form thêm sản phẩm |
 | POST | `/admin/products` | Lưu sản phẩm mới |
-| GET | `/admin/products/:id/edit` | Form sửa sản phẩm (lưu ở buổi 4) |
+| GET | `/admin/products/:id/edit` | Form sửa sản phẩm |
+| PUT | `/admin/products/:id` | Lưu thay đổi sản phẩm |
+| DELETE | `/admin/products/:id` | Xóa sản phẩm |
+| GET | `/admin/categories` | Bảng quản lý danh mục |
+| GET | `/admin/categories/create` | Form thêm danh mục |
+| POST | `/admin/categories` | Lưu danh mục mới |
+| GET | `/admin/categories/:id/edit` | Form sửa danh mục |
+| PUT | `/admin/categories/:id` | Lưu thay đổi danh mục |
+| DELETE | `/admin/categories/:id` | Xóa danh mục (không xóa được nếu còn sản phẩm) |
+
+Form HTML gửi `PUT`, `DELETE` qua `POST ...?_method=PUT` nhờ `method-override`.
