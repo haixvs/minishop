@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as adminController from '../../controllers/web/admin.controller.js';
 import * as productController from '../../controllers/web/admin-product.controller.js';
+import * as categoryController from '../../controllers/web/admin-category.controller.js';
 import validateId from '../../middlewares/validateId.js';
 
 const router = Router();
@@ -20,5 +21,13 @@ router.post('/products', productController.store);
 router.get('/products/:id/edit', validateId, productController.edit);
 router.put('/products/:id', validateId, productController.update);
 router.delete('/products/:id', validateId, productController.destroy);
+
+// CRUD danh mục
+router.get('/categories', categoryController.index);
+router.get('/categories/create', categoryController.create);
+router.post('/categories', categoryController.store);
+router.get('/categories/:id/edit', validateId, categoryController.edit);
+router.put('/categories/:id', validateId, categoryController.update);
+router.delete('/categories/:id', validateId, categoryController.destroy);
 
 export default router;
