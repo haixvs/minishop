@@ -64,6 +64,11 @@ app.get('/categories/:id', (req, res) => {
   res.json({ ...category, products: items });
 });
 
+// Bài 4. Mọi request không khớp route nào phía trên → 404 dạng JSON
+app.use((req, res) => {
+  res.status(404).json({ message: `Không tìm thấy trang: ${req.method} ${req.originalUrl}` });
+});
+
 app.listen(PORT, () => {
   console.log(`MiniShop chạy tại http://localhost:${PORT}`);
 });
