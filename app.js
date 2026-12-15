@@ -6,6 +6,9 @@ import { categories } from './src/data/categories.js';
 const app = express();
 const PORT = 3000;
 
+// Hàm kiểm tra ID là số nguyên dương (dùng chung cho Bài 2 và Bài 3)
+const isValidId = (id) => Number.isInteger(id) && id > 0;
+
 // GET / → trang chủ (HTML)
 app.get('/', (req, res) => {
   res.send('<h1>Chào mừng đến với MiniShop</h1>');
@@ -34,7 +37,7 @@ app.get('/products', (req, res) => {
 // Bài 3. GET /products/:id → chi tiết sản phẩm, kiểm tra ID, kèm danh mục
 app.get('/products/:id', (req, res) => {
   const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  if (!isValidId(id)) {
     return res.status(400).json({ message: 'ID sản phẩm không hợp lệ' });
   }
   const product = products.find((p) => p.id === id);
@@ -53,7 +56,7 @@ app.get('/categories', (req, res) => {
 // Bài 2. GET /categories/:id → chi tiết danh mục kèm sản phẩm
 app.get('/categories/:id', (req, res) => {
   const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
+  if (!isValidId(id)) {
     return res.status(400).json({ message: 'ID danh mục không hợp lệ' });
   }
   const category = categories.find((c) => c.id === id);
