@@ -16,6 +16,11 @@ app.get('/about', (req, res) => {
   res.sendFile(path.join(import.meta.dirname, 'public', 'about.html'));
 });
 
+// Bài 1. GET /contact → trang liên hệ
+app.get('/contact', (req, res) => {
+  res.sendFile(path.join(import.meta.dirname, 'public', 'contact.html'));
+});
+
 // GET /products?categoryId=1 → danh sách sản phẩm, lọc theo danh mục nếu có
 app.get('/products', (req, res) => {
   const { categoryId } = req.query;
