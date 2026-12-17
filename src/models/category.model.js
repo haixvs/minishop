@@ -1,32 +1,30 @@
-import { categories } from '../data/categories.js';
-import slugify from '../utils/slugify.js';
+import {Schema, model} from 'mongoose';
 
-let nextId = Math.max(0, ...categories.map((c) => c.id)) + 1;
+const categorySchema = new Schema(
+    {
+        name: {
+            type: String,
+            required: [true, 'Vui lòng nhập tên danh mục'],
+            trim: true,
+            minlength: [2, 'Tên danh mục phải từ 2 đến 50 ký tự'],
+            maxlength: [50, 'Tên danh mục phải từ 2 đến 50 ký tự'],
+        },
+        slug: {
+            type: String,
+            unique: true,
+            lowercase: true,
+            trim: true,
+        },
+        description: {
+            type: String,
+            trim: true,
+            maxLength: [255, 'Mô tả tối đa 255 ký tự'],
+            default: ''
+        }
+    },
+    {timestamps: true}
+);
 
-const CategoryModel = {
-  findAll: async () => [...categories],
+const Category = model('Category', categorySchema);
 
-  findById: async (id) => categories.find((c) => c.id === id) ?? null,
-
-  create: async (data) => {
-    const category = { id: nextId++, slug: slugify(data.name), ...data };
-    categories.push(category);
-    return category;
-  },
-
-  update: async (id, data) => {
-    const category = categories.find((c) => c.id === id);
-    if (!category) return null;
-    Object.assign(category, data, { slug: slugify(data.name) });
-    return category;
-  },
-
-  remove: async (id) => {
-    const index = categories.findIndex((c) => c.id === id);
-    if (index === -1) return false;
-    categories.splice(index, 1);
-    return true;
-  },
-};
-
-export default CategoryModel;
+export default Category;
