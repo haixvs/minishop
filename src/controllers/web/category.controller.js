@@ -8,7 +8,7 @@ export const index = async (req, res) => {
   const list = await Promise.all(
     categories.map(async (category) => ({
       category,
-      productCount: await Product.countDocuments({ category: category._id }),
+      productCount: await Product.countDocuments({ category: category._id, isActive: true }),
     })),
   );
   res.render('storefront/categories/index', { title: 'Danh mục sản phẩm', list });
@@ -20,7 +20,9 @@ export const show = async (req, res, next) => {
   if (!category) {
     return next(createHttpError(404, 'Không tìm thấy danh mục'));
   }
-  const products = await Product.find({ category: category._id }).sort({ createdAt: -1 });
+  const products = await Product.find({ category: category._id, isActive: true })
+    .sort({ createdAt: -1, _id: -1 })
+    .lean();
   res.render('storefront/categories/detail', {
     title: category.name,
     category,

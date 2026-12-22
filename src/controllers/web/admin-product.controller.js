@@ -1,5 +1,5 @@
 import Product from '../../models/product.model.js';
-import slugify from '../../utils/slugify.js';
+import * as productService from '../../services/product.service.js';
 import toFormErrors from '../../utils/toFormErrors.js';
 import createHttpError from '../../utils/createHttpError.js';
 
@@ -36,20 +36,24 @@ export const create = (req, res) => {
   res.render('admin/products/create', { title: 'Thêm sản phẩm', values: {}, errors: {} });
 };
 
-// POST /admin/products
+// POST /admin/products (đã qua middleware uploadProductImages)
 export const store = async (req, res) => {
   const data = pickProduct(req.body);
+  const renderErrors = (errors) => res.status(422).render('admin/products/create', {
+    title: 'Thêm sản phẩm',
+    values: data,
+    errors,
+  });
+
+  // Ảnh sai loại, quá lớn hoặc quá nhiều
+  if (req.uploadError) return renderErrors({ images: req.uploadError });
+
   try {
-    // Schema kiểm tra dữ liệu: create() tự chạy validation trước khi ghi
-    await Product.create({ ...data, slug: slugify(String(data.name ?? '')) });
+    await productService.createProduct(data, req.files);
   } catch (err) {
     const errors = toFormErrors(err);
-    if (!errors) throw err; // lỗi khác (mất kết nối...) → errorHandler
-    return res.status(422).render('admin/products/create', {
-      title: 'Thêm sản phẩm',
-      values: req.body,
-      errors,
-    });
+    if (!errors) throw err;
+    return renderErrors(errors);
   }
   res.redirect(303, '/admin/products?status=created');
 };
@@ -77,7 +81,7 @@ export const update = async (req, res, next) => {
   const data = pickProduct(req.body);
   try {
     // set() + save(): kiểm tra TOÀN BỘ document theo Schema, giống như khi tạo mới
-    product.set({ ...data, slug: slugify(String(data.name ?? '')) });
+    product.set(data); // slug do hook trong Model tự cập nhật
     await product.save();
   } catch (err) {
     const errors = toFormErrors(err);
