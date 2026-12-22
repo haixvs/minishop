@@ -20,7 +20,8 @@ router.get('/products', productController.index);
 router.get('/products/create', productController.create);
 router.post('/products', uploadProductImages, productController.store);
 router.get('/products/:id/edit', validateId, productController.edit);
-router.put('/products/:id', validateId, productController.update);
+// validateId đứng TRƯỚC upload: id sai thì không ghi file nào xuống đĩa
+router.put('/products/:id', validateId, uploadProductImages, productController.update);
 router.delete('/products/:id', validateId, productController.destroy);
 
 // CRUD danh mục

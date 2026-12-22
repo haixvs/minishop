@@ -47,3 +47,36 @@ export const createProduct = async (data, files = []) => {
     throw err;
   }
 };
+
+// Dùng cho trang quản trị: lấy cả sản phẩm đang ẩn
+export const getProductById = async (id) => {
+  const product = await Product.findById(id);
+  if (!product) throw createHttpError(404, 'Không tìm thấy sản phẩm');
+  return product;
+};
+
+// Cập nhật sản phẩm. Có ảnh mới → thay TOÀN BỘ ảnh cũ; không có → giữ nguyên
+export const updateProduct = async (id, data, files = []) => {
+  const newImages = files.map(toImagePath);
+  let oldImages = [];
+  try {
+    const product = await getProductById(id);
+    product.set(data);
+    if (newImages.length > 0) {
+      oldImages = [...product.images];
+      product.images = newImages;
+    }
+    await product.save();
+  } catch (err) {
+    await removeImages(newImages); // lưu thất bại → bỏ ảnh mới, ảnh cũ còn nguyên
+    throw err;
+  }
+  await removeImages(oldImages); // CHỈ xóa ảnh cũ sau khi đã lưu thành công
+};
+
+// Xóa sản phẩm trước, xóa file ảnh sau
+export const deleteProduct = async (id) => {
+  const product = await Product.findByIdAndDelete(id);
+  if (!product) throw createHttpError(404, 'Không tìm thấy sản phẩm');
+  await removeImages(product.images);
+};

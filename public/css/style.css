@@ -19,3 +19,10 @@
   height: 72px;
   object-fit: cover;
 }
+
+.admin-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #fff;
+}
